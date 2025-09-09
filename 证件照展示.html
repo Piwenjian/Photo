@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>证件照展示</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            transition: transform 0.3s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .photo-container {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 1rem;
+            background-color: #fff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .photo-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .download-button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem;
+        }
+        .download-button:hover {
+            background-color: #2980b9;
+        }
+        .footer {
+            margin-top: 2rem;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .download-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>证件照展示</h1>
+        <div class="photo-container">
+            <img src="证件照.jpg" alt="证件照" id="证件照">
+        </div>
+        <a href="证件照.jpg" class="download-button" download="证件照.jpg" onclick="trackDownload(event)">
+            下载证件照
+        </a>
+        <div class="footer">
+            <p>© 2024 证件照展示页面</p>
+        </div>
+    </div>
+    
+    <script>
+        // 简单的下载统计功能
+        function trackDownload(event) {
+            console.log('图片下载请求已发送');
+            // 这里可以添加更多的统计逻辑，如发送到服务器等
+        }
+        
+        // 页面加载完成后检查图片是否加载成功
+        window.addEventListener('load', function() {
+            const img = document.getElementById('证件照');
+            img.onerror = function() {
+                alert('图片加载失败，请检查文件路径');
+            };
+        });
+    </script>
+</body>
+</html>
